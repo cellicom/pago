@@ -103,9 +103,21 @@ export function testa(avventura, caso = Math.random) {
   }
 }
 
+const maiuscola = (t) => t.replace(/(^|\s)\p{L}/gu, (l) => l.toUpperCase());
+
+// Come in C.A.G.O.: tratti e descrizione di un residente, nome (stesso sesso) e cognome di altri.
+export function anzianoCasuale(personaggi, caso = Math.random) {
+  const storia = scegli(personaggi, caso);
+  const { nome } = scegli(personaggi.filter((p) => p.sesso === storia.sesso), caso);
+  const { cognome } = scegli(personaggi, caso);
+  return {
+    nome: maiuscola([nome, storia.soprannome && `"${storia.soprannome}"`, cognome].filter(Boolean).join(' ')),
+    ex: storia.ex, pensione: storia.pensione, hobby: storia.hobby, descrizione: storia.descrizione,
+  };
+}
+
 export function genera({ tabelle, spunti, pettegolezzi, personaggi }, caso = Math.random) {
   const temi = estraiTemi(tabelle, caso);
-  const maiuscola = (t) => t.replace(/(^|\s)\p{L}/gu, (l) => l.toUpperCase());
   const voci = Object.values(pettegolezzi).flat();
   const [p, q] = [scegli(personaggi, caso), scegli(personaggi, caso)];
   return pulisci({

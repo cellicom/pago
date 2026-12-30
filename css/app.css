@@ -134,6 +134,9 @@ table { width: 100%; border-collapse: collapse; font-size: .85rem; }
 th, td { padding: .5rem .35rem; border-bottom: 1px solid var(--tenue); text-align: left; vertical-align: top; }
 thead th, tr:first-child th { color: var(--blu); }
 .terzine { margin-bottom: .85rem; }
+/* Otto tasti su due righe, anche sui telefoni stretti. */
+.terzine.spunti { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem; }
+.terzine.spunti button { padding-inline: 0; font-size: clamp(.55rem, 2.6vw, .8rem); }
 /* Impostazioni e aiuto, come in C.A.G.O. */
 .lista { padding: 0 1rem; margin-top: .75rem; }
 #about { max-height: 90dvh; text-align: center; }

@@ -7,7 +7,7 @@
 - **Avventure:** generazione completa in un tocco, avventura vuota, più avventure salvate, esporta e importa. «Importa avventura demo» carica «Le Avventure degli Anziani Impiccioni» (in `demo/`).
 - **Prepara:** i passi 1-6 del C.A.N.T.I.E.R.E. (temi dalle carte, antagonisti, Anziani, Pettegolezzi e test segreto, introduzione, trama), Linee e Veli, personaggi del Narratore. Le schede esportate da C.A.G.O. si importano come Anziani.
 - **Moduli:** premessa e obiettivo, più elenchi liberi (di partenza Scene, Stanze, Oggetti) da rinominare, togliere o aggiungere; al Tavolo ogni voce si spunta.
-- **Tavolo:** briscola, spunti al volo (evento, sproloquio, diceria, dimenticanza, carta), appunti, Rivali ed Epilogo.
+- **Tavolo:** briscola, spunti al volo (anziano, descrittori, evento, sproloquio, diceria, dimenticanza, carta), appunti, Rivali ed Epilogo.
 - **Impostazioni:** schermo sempre acceso, tipo di carte, download delle immagini, Regole, About, Licenze, installazione e cancellazione di tutti i dati.
 - **Regole:** promemoria per il Narratore, dal "?" in alto o dalle Impostazioni.
 

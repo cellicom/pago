@@ -352,7 +352,14 @@ function paginaPrepara(a) {
 
 /* ---- Tavolo: durante la Sessione ---- */
 
+const tratti = (p) => `Ex ${p.ex}, ${p.pensione} in pensione, hobby: ${p.hobby}.`;
+
 const SPUNTI = [
+  ['Anziano', 'scheda', () => {
+    const p = L.anzianoCasuale(dati.personaggi);
+    return [p.nome, tratti(p), p.descrizione];
+  }],
+  ['Descrittori', 'descrittori', () => tratti(L.descrittoriCasuali(dati.tabelle))],
   ['Evento', 'evento', () => L.scegli(dati.eventi)],
   ['Sproloquio', 'voce', () => `Tema dello Sproloquio: ${L.scegli(L.scegli(dati.tabelle).temi)}`],
   ['Diceria', 'voce', () => L.scegli(Object.values(dati.pettegolezzi).flat())],
@@ -363,11 +370,11 @@ const SPUNTI = [
 function paginaTavolo(a) {
   const risultato = el('div', { className: 'risultato' });
   risultato.setAttribute('aria-live', 'polite');
-  const spunti = el('div', { className: 'terzine' }, ...SPUNTI.map(([nome, simbolo, estrai]) => bottone(nome, simbolo, () => {
+  const spunti = el('div', { className: 'terzine spunti' }, ...SPUNTI.map(([nome, simbolo, estrai]) => bottone(nome, simbolo, () => {
     const uscito = estrai();
     risultato.replaceChildren(el('div', { className: 'card' }, el('h3', { textContent: nome }),
-      typeof uscito === 'number' ? carta(uscito) : el('p', { textContent: uscito })));
-  }, 'tenue')));
+      ...(typeof uscito === 'number' ? [carta(uscito)] : [uscito].flat().map((t) => el('p', { textContent: t })))));
+  }, 'tenue')), bottone('Pulisci', 'chiudi', () => risultato.replaceChildren(), 'pericolo-pieno'));
   const nessuno = () => nota('Aggiungi gli Anziani nella pagina Prepara.');
 
   return [

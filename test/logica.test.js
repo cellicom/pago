@@ -62,6 +62,16 @@ test('moduli di partenza, vecchi Pettegolezzi conservati, moduli tolti restano t
   assert.equal(L.daScheda({ nome: 'Ada', pettegolezzi: 'uno\n\ndue' }).pettegolezzi.length, 2);
 });
 
+test('l’Anziano casuale ha tratti di un residente e nome dello stesso sesso', () => {
+  for (let i = 0; i < 200; i++) {
+    const p = L.anzianoCasuale(dati.personaggi);
+    const storia = dati.personaggi.find((x) => x.descrizione === p.descrizione);
+    assert.equal(p.ex, storia.ex);
+    const nome = p.nome.toLowerCase();
+    assert.ok(dati.personaggi.some((x) => x.sesso === storia.sesso && nome.startsWith(`${x.nome.toLowerCase()} `)));
+  }
+});
+
 test('il service worker copre tutti i file dell’app', () => {
   const sw = readFileSync(new URL('sw.js', radice), 'utf8');
   for (const cartella of ['css', 'js', 'data', 'demo']) {
