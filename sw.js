@@ -5,6 +5,7 @@ const FILE = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/archivio.js', 'js/dom.js', 'js/logica.js', 'js/immagini.js', 'js/impostazioni.js', 'js/tema.js', 'js/versione.js',
   'data/eventi.json', 'data/personaggi.json', 'data/pettegolezzi.json', 'data/spunti.json', 'data/tabelle.json',
+  'demo/anziani-impiccioni.pago.json',
   'img/icone/icona.svg', 'img/icone/favicon-32.png', 'img/icone/apple-touch-icon.png', 'img/icone/icona-192.png', 'img/icone/icona-512.png', 'img/icone/maskable-512.png',
 ];
 

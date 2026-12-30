@@ -28,8 +28,15 @@ const ANZIANO = {
   nome: '', ex: '', pensione: '', hobby: '', descrizione: '', pettegolezzi: [],
   rivale: '', sfida: '', necrologio: false, sagge: false, epilogo: '',
 };
-const ELEMENTO = { nome: '', testo: '', fatto: false };
-const MODULO = { titolo: '', elementi: [] };
+const ELEMENTO = { nome: '', testo: '', azione: '', note: '', fatto: false };
+const MODULO = { titolo: '', tipo: '', elementi: [] };
+// Il tipo decide le parole di un modulo: resta anche se il Narratore lo rinomina.
+export const TIPI = {
+  scene: { voce: 'scena', nuova: 'Aggiungi scena', da: 'Da giocare', fatta: 'Giocata', fatte: 'giocate' },
+  stanze: { voce: 'stanza', nuova: 'Aggiungi stanza', da: 'Da visitare', fatta: 'Visitata', fatte: 'visitate', azione: 'Cosa fare qui' },
+  oggetti: { voce: 'oggetto', nuova: 'Aggiungi oggetto', da: 'Da trovare', fatta: 'Trovato', fatte: 'trovati' },
+  '': { voce: 'voce', nuova: 'Aggiungi voce', da: 'Da fare', fatta: 'Fatta', fatte: 'fatte' },
+};
 // Moduli di partenza: il Narratore li rinomina, li toglie o ne aggiunge altri.
 const MODULI = ['Scene', 'Stanze', 'Oggetti'];
 const VUOTA = {
@@ -56,6 +63,7 @@ export const pulisci = (dati) => {
   a.id ||= nuovoId();
   a.anziani = a.anziani.map((x, i) => nuovoAnziano(dati.anziani[i]));
   if (!Array.isArray(dati?.moduli)) a.moduli = MODULI.map(nuovoModulo);
+  for (const m of a.moduli) if (!m.tipo || !Object.hasOwn(TIPI, m.tipo)) m.tipo = tipoDa(m.titolo);
   if (!SEMI.includes(a.briscola)) a.briscola = '';
   return a;
 };
@@ -66,7 +74,8 @@ export function nuovoAnziano(dati) {
   if (!a.pettegolezzi.length) a.pettegolezzi.push({ ...VOCE });
   return a;
 }
-export const nuovoModulo = (titolo) => ({ titolo, elementi: [] });
+const tipoDa = (titolo) => (Object.hasOwn(TIPI, titolo.toLowerCase()) ? titolo.toLowerCase() : '');
+export const nuovoModulo = (titolo) => ({ titolo, tipo: tipoDa(titolo), elementi: [] });
 export const nuovoElemento = () => ({ ...ELEMENTO });
 export const nuovaVoce = (testo = '') => ({ ...VOCE, testo });
 

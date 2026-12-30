@@ -108,9 +108,9 @@ function apri(avventura) {
   location.hash = 'prepara';
 }
 
-async function importaAvventura([file]) {
+async function importaAvventura(leggi) {
   try {
-    const letto = JSON.parse(await file.text());
+    const letto = JSON.parse(await leggi());
     if (letto?.tipo !== 'pago' || !letto.avventura) throw new Error('non è un’avventura');
     avvisa('');
     // Sempre un id nuovo: un file importato non sovrascrive mai un'avventura già salvata.
@@ -118,6 +118,12 @@ async function importaAvventura([file]) {
   } catch {
     avvisa('File non valido: non è un’avventura di P.A.G.O.');
   }
+}
+
+async function scaricaDemo() {
+  const r = await fetch('demo/anziani-impiccioni.pago.json');
+  if (!r.ok) throw new Error('demo');
+  return r.text();
 }
 
 function paginaAvventure() {
@@ -139,7 +145,8 @@ function paginaAvventure() {
     bottone('Genera un’avventura', 'genera', () => apri(L.genera(dati)), 'gigante'),
     el('div', { className: 'griglia' },
       bottone('Nuova, vuota', 'nuova', () => apri(L.pulisci({})), 'tenue'),
-      sceltaFile('Importa', false, importaAvventura)),
+      sceltaFile('Importa', false, ([file]) => importaAvventura(() => file.text()))),
+    bottone('Importa avventura demo', 'importa', () => importaAvventura(scaricaDemo), 'largo tenue'),
     ...(righe.length ? righe : [nota('Nessuna avventura. Generane una o parti da zero.')]),
   ];
 }
@@ -257,23 +264,56 @@ function png(a) {
   ];
 }
 
-// Modulo libero (stanze, oggetti, scene…): il titolo lo decide il Narratore.
-function modulo(a, m) {
-  const d = sezione(m, m.titolo || 'Modulo senza nome');
-  const titolo = campo(m, 'titolo', 'Nome del modulo');
-  titolo.addEventListener('input', () => { d.querySelector('summary').textContent = m.titolo || 'Modulo senza nome'; });
-  d.append(titolo,
-    ...m.elementi.map((e) => el('div', { className: 'card' }, campo(e, 'nome', 'Nome'), campo(e, 'testo', 'Descrizione', 3), togli(m.elementi, e, e.nome || 'la voce'))),
-    bottone('Aggiungi voce', 'piu', () => { m.elementi.push(L.nuovoElemento()); aggiorna(); }, 'largo'),
-    togli(a.moduli, m, `il modulo «${m.titolo}» e le sue voci`));
+// Modulo (scene, stanze, oggetti o libero): il titolo lo decide il Narratore.
+function titoloModulo(m) {
+  const fatte = m.elementi.filter((e) => e.fatto).length;
+  return `${m.titolo || 'Modulo senza nome'} · ${fatte}/${m.elementi.length} ${L.TIPI[m.tipo].fatte}`;
+}
+
+// Una scena, stanza o oggetto: a fisarmonica, con nome e stato nel titolo.
+function elemento(m, e, sommarioModulo, ...contenuto) {
+  const t = L.TIPI[m.tipo];
+  const titolo = () => `${e.nome || 'Senza nome'} · ${e.fatto ? t.fatta : t.da}`;
+  const d = sezione(e, titolo());
+  d.className = 'elemento';
+  const sommario = d.querySelector('summary');
+  const spunta = interruttore(e, 'fatto', t.fatta);
+  d.append(spunta, ...contenuto, campo(e, 'note', 'Note', 3));
+  d.addEventListener('input', () => { sommario.textContent = titolo(); });
+  spunta.addEventListener('change', () => {
+    sommario.textContent = titolo();
+    sommarioModulo.textContent = titoloModulo(m);
+  });
   return d;
 }
 
-// Al Tavolo ogni voce si spunta quando è stata usata.
+function modulo(a, m) {
+  const t = L.TIPI[m.tipo];
+  const d = sezione(m, titoloModulo(m));
+  const sommario = d.querySelector('summary');
+  const titolo = campo(m, 'titolo', 'Nome del modulo');
+  titolo.addEventListener('input', () => { sommario.textContent = titoloModulo(m); });
+  d.append(titolo,
+    ...m.elementi.map((e) => elemento(m, e, sommario,
+      campo(e, 'nome', 'Nome'), campo(e, 'testo', 'Descrizione', 3),
+      t.azione ? campo(e, 'azione', t.azione, 3) : '',
+      togli(m.elementi, e, e.nome || `la voce (${t.voce})`))),
+    bottone(t.nuova, 'piu', () => {
+      const e = L.nuovoElemento();
+      m.elementi.push(e);
+      aperti.add(e);
+      aggiorna();
+    }, 'largo'),
+    togli(a.moduli, m, `il modulo «${m.titolo}» e il suo contenuto`));
+  return d;
+}
+
 function spuntabili(m) {
-  return sezione(`tavolo-${m.titolo}`, m.titolo || 'Modulo senza nome', ...m.elementi.map((e) => el('div', { className: 'card' },
-    interruttore(e, 'fatto', e.nome || 'Senza nome'),
-    e.testo ? el('p', { className: 'testo-lungo', textContent: e.testo }) : null)));
+  const d = sezione(`tavolo-${m.titolo}`, titoloModulo(m));
+  d.append(...(m.elementi.length ? m.elementi.map((e) => elemento(m, e, d.querySelector('summary'),
+    e.testo ? el('p', { className: 'testo-lungo', textContent: e.testo }) : '',
+    e.azione ? el('p', { className: 'testo-lungo' }, el('b', { textContent: 'Cosa fare: ' }), e.azione) : '')) : [nota('Vuoto: riempilo nella pagina Prepara.')]));
+  return d;
 }
 
 function paginaPrepara(a) {
@@ -288,6 +328,13 @@ function paginaPrepara(a) {
       campo(a, 'premessa', 'Premessa', 4),
       campo(a, 'obiettivo', 'Obiettivo degli Anziani', 3),
       campo(a, 'difficolta', 'Difficoltà', 2)),
+    ...a.moduli.map((m) => modulo(a, m)),
+    bottone('Aggiungi modulo', 'nuova', () => {
+      const m = L.nuovoModulo('Nuovo modulo');
+      a.moduli.push(m);
+      aperti.add(m);
+      aggiorna();
+    }, 'largo tenue'),
     sezione('storia', '1. La storia',
       ...temi(a),
       campoConDado(a, 'antagonisti', 'Chi sono gli antagonisti?', s.antagonisti),
@@ -300,13 +347,6 @@ function paginaPrepara(a) {
       campoConDado(a, 'gancio', 'Scena d’apertura', s.ganci, 3)),
     sezione('trama', '6. La trama', campo(a, 'trama', 'Piste, indizi e scene', 8)),
     sezione('png', 'Personaggi del Narratore', ...png(a)),
-    ...a.moduli.map((m) => modulo(a, m)),
-    bottone('Aggiungi modulo', 'nuova', () => {
-      const m = L.nuovoModulo('Nuovo modulo');
-      a.moduli.push(m);
-      aperti.add(m);
-      aggiorna();
-    }, 'largo tenue'),
   ];
 }
 
@@ -333,7 +373,7 @@ function paginaTavolo(a) {
   return [
     briscola(a),
     el('h3', { textContent: 'Spunti al volo' }), spunti, risultato,
-    ...a.moduli.filter((m) => m.elementi.length).map(spuntabili),
+    ...a.moduli.map(spuntabili),
     sezione('appunti', 'Appunti di Sessione', campo(a, 'note', 'Cosa è successo', 8)),
     sezione('ripasso', 'Ripasso dell’avventura',
       el('p', { textContent: `Temi: ${a.temi.map((t) => t.tema).join(', ') || '—'}` }),

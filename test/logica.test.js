@@ -55,13 +55,16 @@ test('moduli di partenza, vecchi Pettegolezzi conservati, moduli tolti restano t
   assert.equal(L.tuttiIPettegolezzi(a)[0].testo, 'vecchio');
   assert.deepEqual(L.pulisci({ moduli: [] }).moduli, []);
   const b = L.pulisci({ moduli: [{ titolo: 'Indizi', elementi: [{ nome: 'Chiave', fatto: true }] }] });
-  assert.deepEqual(b.moduli[0].elementi[0], { nome: 'Chiave', testo: '', fatto: true });
+  assert.deepEqual(b.moduli[0].elementi[0], { nome: 'Chiave', testo: '', azione: '', note: '', fatto: true });
+  assert.deepEqual(a.moduli.map((m) => m.tipo), ['scene', 'stanze', 'oggetti']);
+  assert.equal(L.pulisci({ moduli: [{ titolo: 'Cantine', tipo: 'stanze' }] }).moduli[0].tipo, 'stanze');
+  assert.equal(L.pulisci({ moduli: [{ titolo: 'x', tipo: 'constructor' }] }).moduli[0].tipo, '');
   assert.equal(L.daScheda({ nome: 'Ada', pettegolezzi: 'uno\n\ndue' }).pettegolezzi.length, 2);
 });
 
 test('il service worker copre tutti i file dell’app', () => {
   const sw = readFileSync(new URL('sw.js', radice), 'utf8');
-  for (const cartella of ['css', 'js', 'data']) {
+  for (const cartella of ['css', 'js', 'data', 'demo']) {
     for (const f of readdirSync(new URL(`${cartella}/`, radice))) assert.ok(sw.includes(`'${cartella}/${f}'`), f);
   }
   // Un file inesistente farebbe fallire tutto il download.
