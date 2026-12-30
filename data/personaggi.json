@@ -493,5 +493,90 @@
     "pensione": "prete",
     "hobby": "cantieri",
     "descrizione": "una vita dedicata alla famiglia,poi per redimersi dal male e sangue versato ha dato voto al signore che lo protegge e gli illumina la via"
+  },
+  {
+    "nome": "harold",
+    "cognome": "thompson",
+    "soprannome": "lostrasta",
+    "ex": "vigile del fuoco",
+    "pensione": "investigatore amatore",
+    "hobby": "misteri irrisolti",
+    "descrizione": "un ex vigile del fuoco dalla saggezza indomabile, con una grande passione per i misteri irrisolti."
+  },
+  {
+    "nome": "gertrude",
+    "sesso": "f",
+    "cognome": "wright",
+    "soprannome": "occhio d'aquila",
+    "ex": "insegnante di matematica",
+    "pensione": "investigatrice amatrice",
+    "hobby": "cruciverba",
+    "descrizione": "un'ex insegnante di matematica, dotata di una mente acuta e di una memoria fotografica, per non perdere mai un dettaglio."
+  },
+  {
+    "nome": "florence",
+    "sesso": "f",
+    "cognome": "evans",
+    "soprannome": "magnetica",
+    "ex": "agente di viaggi",
+    "pensione": "investigatrice amatrice",
+    "hobby": "trattative",
+    "descrizione": "un'ex agente di viaggi con un talento innato per attirare l'attenzione degli altri e negoziare con abilità."
+  },
+  {
+    "nome": "amilcare",
+    "cognome": "demma",
+    "soprannome": "occhio vivo",
+    "ex": "militare",
+    "pensione": "fattorino della droga",
+    "hobby": "armi da fuoco (cecchino)",
+    "descrizione": "un ex militare che non ha perso la mira."
+  },
+  {
+    "nome": "beniamino",
+    "cognome": "de luca",
+    "soprannome": "benny",
+    "ex": "elettricista",
+    "pensione": "muratore",
+    "hobby": "treni",
+    "descrizione": "un ex elettricista con la passione dei treni."
+  },
+  {
+    "nome": "carmelo",
+    "cognome": "chiello",
+    "soprannome": "u luangu",
+    "ex": "muratore",
+    "pensione": "manutentore",
+    "hobby": "giardinaggio",
+    "descrizione": "un ex muratore che frequenta il circolo delle bocce."
+  },
+  {
+    "nome": "maria",
+    "sesso": "f",
+    "cognome": "camurria",
+    "soprannome": "",
+    "ex": "veterinaria",
+    "pensione": "cat sitter",
+    "hobby": "imbalsamazione",
+    "descrizione": "un'ex veterinaria del circolo dell'occulto."
+  },
+  {
+    "nome": "oscar",
+    "cognome": "johnson",
+    "soprannome": "pugno di ferro",
+    "ex": "pugile",
+    "pensione": "buttafuori",
+    "hobby": "combinazioni segrete",
+    "descrizione": "un ex pugile con una miriade di combinazioni segrete e un potente pugno destro."
+  },
+  {
+    "nome": "violet",
+    "sesso": "f",
+    "cognome": "smith",
+    "soprannome": "velenosa",
+    "ex": "ballerina di danze polinesiane",
+    "pensione": "maestra di ballo",
+    "hobby": "bastone da danza",
+    "descrizione": "un'ex ballerina di danze polinesiane che utilizza un bastone da danza per neutralizzare i nemici con movimenti fluidi e veloci."
   }
 ]

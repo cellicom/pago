@@ -25,14 +25,18 @@ export function descrittoriCasuali(tabelle, caso = Math.random) {
 const VOCE = { testo: '', carta: -1, verita: '' }; // verita: '' da testare, 'vero', 'falso'
 const PNG = { nome: '', note: '' };
 const ANZIANO = {
-  nome: '', ex: '', pensione: '', hobby: '', pettegolezzo: { ...VOCE },
+  nome: '', ex: '', pensione: '', hobby: '', descrizione: '', pettegolezzi: [],
   rivale: '', sfida: '', necrologio: false, sagge: false, epilogo: '',
 };
+const ELEMENTO = { nome: '', testo: '', fatto: false };
+const MODULO = { titolo: '', elementi: [] };
+// Moduli di partenza: il Narratore li rinomina, li toglie o ne aggiunge altri.
+const MODULI = ['Scene', 'Stanze', 'Oggetti'];
 const VUOTA = {
-  id: '', titolo: '', temi: [], antagonisti: '', piano: '', luogo: '', gancio: '', trama: '',
+  id: '', titolo: '', premessa: '', obiettivo: '', difficolta: '', moduli: [], temi: [], antagonisti: '', piano: '', luogo: '', gancio: '', trama: '',
   briscola: '', circolo: '', anziani: [], voci: [], png: [], linee: '', veli: '', note: '', epilogo: '',
 };
-const FORME = { temi: { carta: -1, tema: '' }, anziani: ANZIANO, voci: VOCE, png: PNG };
+const FORME = { temi: { carta: -1, tema: '' }, anziani: ANZIANO, voci: VOCE, png: PNG, pettegolezzi: VOCE, moduli: MODULO, elementi: ELEMENTO };
 
 // Dati da disco o da file importato: si tengono solo campi noti e del tipo giusto.
 function conforma(forma, dati) {
@@ -40,7 +44,6 @@ function conforma(forma, dati) {
   for (const [k, base] of Object.entries(forma)) {
     const v = dati?.[k];
     if (Array.isArray(base)) pulito[k] = Array.isArray(v) ? v.map((x) => conforma(FORME[k], x)) : [];
-    else if (typeof base === 'object') pulito[k] = conforma(base, v);
     else pulito[k] = typeof v === typeof base ? v : base;
   }
   if ('carta' in pulito && !(Number.isInteger(pulito.carta) && pulito.carta >= 0 && pulito.carta < 40)) pulito.carta = -1;
@@ -51,10 +54,20 @@ export const nuovoId = () => `${Date.now().toString(36)}${Math.random().toString
 export const pulisci = (dati) => {
   const a = conforma(VUOTA, dati);
   a.id ||= nuovoId();
+  a.anziani = a.anziani.map((x, i) => nuovoAnziano(dati.anziani[i]));
+  if (!Array.isArray(dati?.moduli)) a.moduli = MODULI.map(nuovoModulo);
   if (!SEMI.includes(a.briscola)) a.briscola = '';
   return a;
 };
-export const nuovoAnziano = (dati) => conforma(ANZIANO, dati);
+export function nuovoAnziano(dati) {
+  // Le avventure salvate prima avevano un solo `pettegolezzo`.
+  const vecchio = dati?.pettegolezzi ?? (dati?.pettegolezzo ? [dati.pettegolezzo] : []);
+  const a = conforma(ANZIANO, { ...dati, pettegolezzi: vecchio });
+  if (!a.pettegolezzi.length) a.pettegolezzi.push({ ...VOCE });
+  return a;
+}
+export const nuovoModulo = (titolo) => ({ titolo, elementi: [] });
+export const nuovoElemento = () => ({ ...ELEMENTO });
 export const nuovaVoce = (testo = '') => ({ ...VOCE, testo });
 
 // Scheda esportata da C.A.G.O.: null se il file non ha l'aspetto di una scheda.
@@ -65,11 +78,12 @@ export function daScheda(s) {
   return nuovoAnziano({
     nome, ex: testo('ex'), pensione: testo('pensione'), hobby: testo('hobby'),
     necrologio: s.necrologio === true, sagge: s.sagge === true,
+    pettegolezzi: testo('pettegolezzi').split('\n').map((t) => t.trim()).filter(Boolean).map(nuovaVoce),
   });
 }
 
 export const tuttiIPettegolezzi = (a) =>
-  [...a.anziani.map((x) => x.pettegolezzo), ...a.voci].filter((v) => v.testo.trim());
+  [...a.anziani.flatMap((x) => x.pettegolezzi), ...a.voci].filter((v) => v.testo.trim());
 
 // p. 17: una carta di nascosto per ogni Pettegolezzo, di Briscola è vero. Quelli già testati restano.
 export function testa(avventura, caso = Math.random) {

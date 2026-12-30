@@ -32,7 +32,7 @@ test('pulisci scarta campi ignoti, tipi sbagliati e carte inesistenti', () => {
   assert.equal(a.titolo, '');
   assert.equal(a.briscola, '');
   assert.equal(a.temi[0].carta, -1);
-  assert.equal(a.anziani[0].pettegolezzo.testo, '');
+  assert.equal(a.anziani[0].pettegolezzi[0].testo, '');
   assert.equal('extra' in a, false);
   assert.ok(a.id);
 });
@@ -47,6 +47,16 @@ test('la scheda di C.A.G.O. diventa un Anziano', () => {
   const p = L.daScheda({ nome: 'Ada', soprannome: 'Lama', cognome: 'Neri', ex: 'boia', sagge: true });
   assert.deepEqual([p.nome, p.ex, p.sagge], ['Ada "Lama" Neri', 'boia', true]);
   assert.equal(L.daScheda({ tipo: 'altro' }), null);
+});
+
+test('moduli di partenza, vecchi Pettegolezzi conservati, moduli tolti restano tolti', () => {
+  const a = L.pulisci({ anziani: [{ pettegolezzo: { testo: 'vecchio' } }] });
+  assert.deepEqual(a.moduli.map((m) => m.titolo), ['Scene', 'Stanze', 'Oggetti']);
+  assert.equal(L.tuttiIPettegolezzi(a)[0].testo, 'vecchio');
+  assert.deepEqual(L.pulisci({ moduli: [] }).moduli, []);
+  const b = L.pulisci({ moduli: [{ titolo: 'Indizi', elementi: [{ nome: 'Chiave', fatto: true }] }] });
+  assert.deepEqual(b.moduli[0].elementi[0], { nome: 'Chiave', testo: '', fatto: true });
+  assert.equal(L.daScheda({ nome: 'Ada', pettegolezzi: 'uno\n\ndue' }).pettegolezzi.length, 2);
 });
 
 test('il service worker copre tutti i file dell’app', () => {

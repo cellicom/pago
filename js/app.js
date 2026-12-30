@@ -212,7 +212,9 @@ function anziano(a, p, i) {
       Object.assign(p, L.descrittoriCasuali(dati.tabelle));
       aggiorna();
     }, 'largo tenue'),
-    pettegolezzo(p.pettegolezzo, 'Il suo Pettegolezzo'),
+    campo(p, 'descrizione', 'Descrizione', 3),
+    ...p.pettegolezzi.map((v) => el('div', {}, pettegolezzo(v, 'Il suo Pettegolezzo'), togli(p.pettegolezzi, v, 'il Pettegolezzo'))),
+    bottone('Altro Pettegolezzo', 'piu', () => { p.pettegolezzi.push(L.nuovaVoce()); aggiorna(); }, 'largo tenue'),
     togli(a.anziani, p, chi));
 }
 
@@ -255,6 +257,25 @@ function png(a) {
   ];
 }
 
+// Modulo libero (stanze, oggetti, scene…): il titolo lo decide il Narratore.
+function modulo(a, m) {
+  const d = sezione(m, m.titolo || 'Modulo senza nome');
+  const titolo = campo(m, 'titolo', 'Nome del modulo');
+  titolo.addEventListener('input', () => { d.querySelector('summary').textContent = m.titolo || 'Modulo senza nome'; });
+  d.append(titolo,
+    ...m.elementi.map((e) => el('div', { className: 'card' }, campo(e, 'nome', 'Nome'), campo(e, 'testo', 'Descrizione', 3), togli(m.elementi, e, e.nome || 'la voce'))),
+    bottone('Aggiungi voce', 'piu', () => { m.elementi.push(L.nuovoElemento()); aggiorna(); }, 'largo'),
+    togli(a.moduli, m, `il modulo «${m.titolo}» e le sue voci`));
+  return d;
+}
+
+// Al Tavolo ogni voce si spunta quando è stata usata.
+function spuntabili(m) {
+  return sezione(`tavolo-${m.titolo}`, m.titolo || 'Modulo senza nome', ...m.elementi.map((e) => el('div', { className: 'card' },
+    interruttore(e, 'fatto', e.nome || 'Senza nome'),
+    e.testo ? el('p', { className: 'testo-lungo', textContent: e.testo }) : null)));
+}
+
 function paginaPrepara(a) {
   const s = dati.spunti;
   return [
@@ -263,6 +284,10 @@ function paginaPrepara(a) {
       nota('Da concordare con il tavolo prima di iniziare.'),
       campo(a, 'linee', 'Linee (argomenti esclusi)', 3),
       campo(a, 'veli', 'Veli (ci sono, ma senza dettagli)', 3)),
+    sezione('premessa', 'Premessa e obiettivo',
+      campo(a, 'premessa', 'Premessa', 4),
+      campo(a, 'obiettivo', 'Obiettivo degli Anziani', 3),
+      campo(a, 'difficolta', 'Difficoltà', 2)),
     sezione('storia', '1. La storia',
       ...temi(a),
       campoConDado(a, 'antagonisti', 'Chi sono gli antagonisti?', s.antagonisti),
@@ -275,6 +300,13 @@ function paginaPrepara(a) {
       campoConDado(a, 'gancio', 'Scena d’apertura', s.ganci, 3)),
     sezione('trama', '6. La trama', campo(a, 'trama', 'Piste, indizi e scene', 8)),
     sezione('png', 'Personaggi del Narratore', ...png(a)),
+    ...a.moduli.map((m) => modulo(a, m)),
+    bottone('Aggiungi modulo', 'nuova', () => {
+      const m = L.nuovoModulo('Nuovo modulo');
+      a.moduli.push(m);
+      aperti.add(m);
+      aggiorna();
+    }, 'largo tenue'),
   ];
 }
 
@@ -301,10 +333,11 @@ function paginaTavolo(a) {
   return [
     briscola(a),
     el('h3', { textContent: 'Spunti al volo' }), spunti, risultato,
+    ...a.moduli.filter((m) => m.elementi.length).map(spuntabili),
     sezione('appunti', 'Appunti di Sessione', campo(a, 'note', 'Cosa è successo', 8)),
     sezione('ripasso', 'Ripasso dell’avventura',
       el('p', { textContent: `Temi: ${a.temi.map((t) => t.tema).join(', ') || '—'}` }),
-      ...[['Antagonisti', a.antagonisti], ['Piano', a.piano], ['Luogo', a.luogo], ['Apertura', a.gancio], ['Trama', a.trama], ['Linee', a.linee], ['Veli', a.veli]]
+      ...[['Premessa', a.premessa], ['Obiettivo', a.obiettivo], ['Difficoltà', a.difficolta], ['Antagonisti', a.antagonisti], ['Piano', a.piano], ['Luogo', a.luogo], ['Apertura', a.gancio], ['Trama', a.trama], ['Linee', a.linee], ['Veli', a.veli]]
         .filter(([, t]) => t).map(([k, t]) => el('p', { className: 'testo-lungo' }, el('b', { textContent: `${k}: ` }), t)),
       ...L.tuttiIPettegolezzi(a).map((v) => el('p', {}, el('b', { className: `chiave ${v.verita}`, textContent: `${v.verita || 'da testare'}: ` }), v.testo)),
       ...a.png.map((p) => el('p', {}, el('b', { textContent: `${p.nome}: ` }), p.note))),
