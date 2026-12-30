@@ -1,0 +1,497 @@
+[
+  {
+    "nome": "marcel",
+    "cognome": "chevalier",
+    "soprannome": "sacco",
+    "ex": "boia",
+    "pensione": "poteri da ragno",
+    "hobby": "culturismo",
+    "descrizione": "gli stessi poteri dell'uomo ragno ma l'estetica di un ragno uomo. i suoi peli lunghissimi si estendono da ogni parte del corpo rendendolo quasi cieco e lievemente disgustoso."
+  },
+  {
+    "nome": "ottavio",
+    "cognome": "ferro",
+    "soprannome": "tornado",
+    "ex": "spalla geniale",
+    "pensione": "ballerino",
+    "hobby": "giardinaggio",
+    "descrizione": "un tempo era una spalla geniale ma poi ha abbandonato la carriera da supereroe per dedicarsi alla danza. odia il giardinaggio."
+  },
+  {
+    "nome": "reginald",
+    "cognome": "richards",
+    "soprannome": "frate indovino",
+    "ex": "uomo ghiaccio",
+    "pensione": "macellaio",
+    "hobby": "calendari",
+    "descrizione": "quando ha scoperto che poteva risparmiare utilizzando i suoi poteri per mantenere fresca la carne, si è dedicato alla sua carriera nella macellazione."
+  },
+  {
+    "nome": "francesco",
+    "cognome": "lesti",
+    "soprannome": "il divino",
+    "ex": "supervelocità",
+    "pensione": "divinità",
+    "hobby": "mangiafuochismo",
+    "descrizione": "si dice abbia abbandonato i supereroi dopo aver battuto la morte a briscola e acquisito i suoi poteri divini."
+  },
+  {
+    "nome": "faustino",
+    "cognome": "fiorillo",
+    "soprannome": "redivivo",
+    "ex": "buttafuori",
+    "pensione": "infermiere",
+    "hobby": "collezionare medicine",
+    "descrizione": "prestante aiuto infermiere, caduto vittima di un attacco di vampiri. ora esile e scheletrico è stato spostato ai piani più tetri."
+  },
+  {
+    "nome": "elena", "sesso": "f",
+    "cognome": "durshnikova",
+    "soprannome": "donnamoderna",
+    "ex": "spia",
+    "pensione": "escort",
+    "hobby": "esoterismo",
+    "descrizione": "la bella ed impossibile di green oaks, ammaliava cosi anche le sue vittime, ma se c’è da sparare piombo lei ha sempre l’arma giusta, cecchina formidabile."
+  },
+  {
+    "nome": "norman",
+    "cognome": "wiesenthal",
+    "soprannome": "the voice",
+    "ex": "ipnotizzatore",
+    "pensione": "scienziato",
+    "hobby": "karaoke",
+    "descrizione": "studioso di ipnosi, passa la sua vita alla ricerca scientifica delle possibilità di controllare la mente umana, finché un giorno scopre che la scienza non serve a niente e che c’è un solo modo per conquistare le menti e i cuori degli esseri umani, ed è una canzone. volendo ci puoi anche fermare la fine del mondo."
+  },
+  {
+    "nome": "henrietta", "sesso": "f",
+    "cognome": "brown",
+    "soprannome": "titti",
+    "ex": "giallista",
+    "pensione": "intrattenitrice",
+    "hobby": "modellismo",
+    "descrizione": " i suoi peti a chiamata sono trionfali come il lancio in libreria dei suoi romanzi gialli. finge da sessant’anni la sua appartenenza wasp, ma in realtà è di porto rico!"
+  },
+  {
+    "nome": "teodor",
+    "cognome": "allensburg",
+    "soprannome": "privo",
+    "ex": "cavia da laboratorio",
+    "pensione": "insegnante di ed. fisica",
+    "hobby": "haute couture",
+    "descrizione": "fuggito dal laboratorio dove lo hanno usato come cavia e asportato parti del corpo, si dedica all'insegnamento per spronare gli altri a reagire alle avversità della vita senza dimenticare l'educazione da gentiluomo della sua infanzia"
+  },
+  {
+    "nome": "kathrine", "sesso": "f",
+    "cognome": "bright",
+    "soprannome": "madama",
+    "ex": "escort",
+    "pensione": "sbirro",
+    "hobby": "enigmistica",
+    "descrizione": "escort per vocazione e necessità economica, decide di conoscere tutti i papponi della città,lavorando un po’ alla volta per tutti, per scoprire i loro segreti, diventa poliziotta nella buoncostume per farlo arrestare tutti e costruirsi il più grande racket di prostituzione della città."
+  },
+  {
+    "nome": "rosina", "sesso": "f",
+    "cognome": "montagalli",
+    "soprannome": "baffo",
+    "ex": "fenomeno da baraccone",
+    "pensione": "mago",
+    "hobby": "anatomia",
+    "descrizione": "per tutta la vita ha intrattenuto le folle con i suoi lunghi baffi. non c’è cadavere o corpo ancora caldo che non poss aessere utile, anche un pezzo."
+  },
+  {
+    "nome": "egidio",
+    "cognome": "fumagalli",
+    "soprannome": "fumafuma",
+    "ex": "attore",
+    "pensione": "artista",
+    "hobby": "virus",
+    "descrizione": "stravagante attore, le sue paranoie lo portano ad ammirare i virus, che tu sia con o contro  di lui, i virus sono amici!"
+  },
+  {
+    "nome": "guglielmo",
+    "cognome": "marconi",
+    "soprannome": "meccanico",
+    "ex": "cavia da laboratorio",
+    "pensione": "scienziato",
+    "hobby": "cartomanzia",
+    "descrizione": "quando si dice testare su se stessi, lui sa parlare con tutto ciò che ha un circuito elettrico. vuoi sapere che fa la luisa in cucina? chiedilo al microonde!"
+  },
+  {
+    "nome": "piero",
+    "cognome": "rossetti",
+    "soprannome": "el capitan",
+    "ex": "pilota",
+    "pensione": "insegnante",
+    "hobby": "energia nucleare",
+    "descrizione": "ex pilota di aerei, qualsiasi cosa tu gli chieda, il nucleare is de soluscion."
+  },
+  {
+    "nome": "hero",
+    "cognome": "tokugawa",
+    "soprannome": "katana",
+    "ex": "ninja",
+    "pensione": "medico",
+    "hobby": "chimica",
+    "descrizione": "chimico affabile, se può farsi un amico ed evitare lo sbatti di farlo sparire sottoterra o sciolto, meglio per entrambi."
+  },
+  {
+    "nome": "amilcare",
+    "cognome": "bestelli",
+    "soprannome": "bestia",
+    "ex": "mentalista",
+    "pensione": "costruttore",
+    "hobby": "modellismo",
+    "descrizione": "un vero muratore ti fa una scala con sputo e sabbia. “che hai detto? c’è qualcuno che costruisce meglio di me?"
+  },
+  {
+    "nome": "gianni",
+    "cognome": "pieropan",
+    "soprannome": "turbostar",
+    "ex": "santone",
+    "pensione": "camionista",
+    "hobby": "apicoltura",
+    "descrizione": "abituato a viaggiare sempre con il suo iveco turbostar, diffida di tutti, soprattutto se sei un vecchio o un politico, od entrambi."
+  },
+  {
+    "nome": "florigio",
+    "cognome": "scarpa",
+    "soprannome": "nivea",
+    "ex": "torturatore",
+    "pensione": "addestratore",
+    "hobby": "treni",
+    "descrizione": "ci tiene alla sua salute, se hai bisogno di un intruglio o di una crema solare domanda a lui. anche di un esercito di granchi addestrati, quelli fanno sempre comodo!"
+  },
+  {
+    "nome": "tony",
+    "cognome": "tony",
+    "soprannome": "tony",
+    "ex": "evaso",
+    "pensione": "prestigiatore",
+    "hobby": "ipnosi",
+    "descrizione": "dopo aver scontato la pena, o quasi, si è reinvanto mago, intrattiene molto bene, forse anche troppo se c’è da distrarre qualcuno."
+  },
+  {
+    "nome": "arturo ignazio",
+    "cognome": "doglio",
+    "soprannome": "conan",
+    "ex": "giallista",
+    "pensione": "psionico",
+    "hobby": "atletica",
+    "descrizione": "ex giallista, ha rubato la storia di monarca estate, l'ammazzavampiri, diventando famoso."
+  },
+  {
+    "nome": "samuele",
+    "cognome": "filippo",
+    "soprannome": "sole",
+    "ex": "cittadino informato",
+    "pensione": "sosia di elvis",
+    "hobby": "sartoria",
+    "descrizione": "amante della bella musica classica (anni 60), ha sempre combattuto per la diffusione libera delle idee e della verità, come quella per cui elvis è ancora vivo. tuttavia col tempo è diventato sempre più simile al suo eroe senza volerlo, al punto che la gente lo scambiava per “il re”."
+  },
+  {
+    "nome": "monarca", "sesso": "f",
+    "cognome": "estate",
+    "soprannome": "mona",
+    "ex": "ammazzavampiri",
+    "pensione": "robot",
+    "hobby": "farfalle",
+    "descrizione": "buffy è in realtà la storia della sua vita fatta a serie non autorizzata. sta insieme al vampiro punte ma non dimentica il suo angelo"
+  },
+  {
+    "nome": "henry",
+    "cognome": "teller",
+    "soprannome": "ecio",
+    "ex": "sabotatore",
+    "pensione": "robot",
+    "hobby": "karaoke",
+    "descrizione": "vecchio robot che sabotava ordigni ed ogni sorta di allarme,con la passione per il canto."
+  },
+  {
+    "nome": "fernando",
+    "cognome": "fumagalli",
+    "soprannome": "mamma mia",
+    "ex": "viaggiatore temporale",
+    "pensione": "pilota",
+    "hobby": "abba",
+    "descrizione": "hipster fumacanne, ha viaggiato nel tempo per recuperare la discografia degli abba in cassetta, da ascoltare col suo walkman giallo. il suo sogno è molestare la bionda degli abba"
+  },
+  {
+    "nome": "adalinda", "sesso": "f",
+    "cognome": "fultone",
+    "soprannome": "ventosa",
+    "ex": "creatura mistica",
+    "pensione": "spogliarellista",
+    "hobby": "enigmistica",
+    "descrizione": "ursula della disney, galante ma moolto invecchiata, con il seno cadente e 3 girelli diversi per trascinare sè stessa e i propri tentacoli. usa il proprio 'fascino' come arma"
+  },
+  {
+    "nome": "ermenegilda", "sesso": "f",
+    "cognome": "vaccari",
+    "soprannome": "gilda",
+    "ex": "ammazzavampiri",
+    "pensione": "camionista",
+    "hobby": "cartomanzia",
+    "descrizione": "vecchia camionista che ha girato l’europa, ora si diletta a prevedere il futuro dei compagni con le carte rubate alla zingara cloris brosca"
+  },
+  {
+    "nome": "cesira", "sesso": "f",
+    "cognome": "balerini",
+    "soprannome": "la perpetua",
+    "ex": "legione straniera",
+    "pensione": "perpetua",
+    "hobby": "ciabatte",
+    "descrizione": "é la cosiddetta “razdora” romagnola, casalinga tuttofare esperta nelle arti sopraffine della cucina calorica regionale. un tempo figlia dei fiori convinta, fondatrice di una comune libertina, poi fuggita e arruolata nella legione straniera. in anzianità, per amore di don bastiano, è diventata una fervente cattolica praticante, conservatrice, pettegola e pignola."
+  },
+  {
+    "nome": "carl",
+    "cognome": "reinolds",
+    "soprannome": "corner",
+    "ex": "marine",
+    "pensione": "pallone d’oro",
+    "hobby": "karaoke",
+    "descrizione": "durante un’esercitazione pericolosa lancia la sicura e lascia cadere la granata. si salva dandogli un calcio. decide di iniziare la carriera di calciatore professionista e rilascia le interviste cantando, per la gioia di essere vivo."
+  },
+  {
+    "nome": "van",
+    "cognome": "helsinky",
+    "soprannome": "puzza d’aglio",
+    "ex": "ammazzavampiri",
+    "pensione": "pilota",
+    "hobby": "cucina etnica",
+    "descrizione": "il pilota di rally e vampiro più pericoloso del nord italia ambrogio brambilla ha ucciso i suoi cari. da lì è iniziata la sua caccia al vampiro, per difendersi da lui è diventato esperto di tutte le ricette a base di aglio."
+  },
+  {
+    "nome": "felice",
+    "cognome": "mastronzo",
+    "soprannome": "bellosguardo",
+    "ex": "cecchino",
+    "pensione": "campione olimpico",
+    "hobby": "freccette",
+    "descrizione": "esperto di freccette, cecchino come hobby"
+  },
+  {
+    "nome": "brando",
+    "cognome": "de angelis",
+    "soprannome": "split",
+    "ex": "attore",
+    "pensione": "campione di bowling",
+    "hobby": "droghe ricreative",
+    "descrizione": "i suoi mille ruoli gli sono rimasti dentro. non pensate che il soprannome split sia solo per il colpo con cui ha vinto il torneo provinciale. ha un solo amico vero, il suo tubetto delle medicine, ma se dovesse smettere di prenderle chissà con chi ti ritroverai a parlare."
+  },
+  {
+    "nome": "ettore",
+    "cognome": "madonia",
+    "soprannome": "split",
+    "ex": "mafioso",
+    "pensione": "ballerino",
+    "hobby": "miniature",
+    "descrizione": "mafioso con la passione del ballo, ha vinto diverse gare a livello amatoriale. la sua attività principale la malavita è stata interrotta dall’arresto per evasione fiscale e la condanna a 10 anni di carcere ridotti a 5 per buona condotta. una volta fuori si dedica completamente al ballo"
+  },
+  {
+    "nome": "ingegner",
+    "cognome": "fatto",
+    "soprannome": "gino",
+    "ex": "genio del male",
+    "pensione": "ingegnere",
+    "hobby": "bodypainting",
+    "descrizione": "dice che nei tempi d'oro era il piu' grande inventore al soldo della mala di gotham city, fino a quando batman non ha mandato in pensione forzata il pinguino e lo ha costretto a reinventarsi come ingegnere del catasto."
+  },
+  {
+    "nome": "duccio",
+    "cognome": "mugnaini",
+    "soprannome": "stiaccia'a",
+    "ex": "campione di briscola",
+    "pensione": "panettiere",
+    "hobby": "sculture di ghiaccio",
+    "descrizione": "quando al forno c'era lui, la sua presenza bastava a far allontanare spontaneamente il sale da qualsiasi impasto. o almeno così lui dice."
+  },
+  {
+    "nome": "jimmy",
+    "cognome": "don",
+    "soprannome": "bumblebee",
+    "ex": "attaccabrighe",
+    "pensione": "filosofo",
+    "hobby": "apicoltura",
+    "descrizione": "ex rissaiolo ha trovato la pace allevando le api e continua ad annunciare l’ascensione del vero salvatore il dio ape."
+  },
+  {
+    "nome": "boone",
+    "cognome": "mcniven",
+    "soprannome": "fixer",
+    "ex": "risolviproblemi",
+    "pensione": "costruttore",
+    "hobby": "karaoke",
+    "descrizione": "in gioventù ero in grado di risolvere qualsiasi tipo di problema. assaltare una diligenza? detto fatto. ora posso se vuoi aggiustarti il saloon, e se vuoi cantarti una canzone mentre lo faccio."
+  },
+  {
+    "nome": "arturo ignazio",
+    "cognome": "wisenthal",
+    "soprannome": "occhibelli",
+    "ex": "cavia da laboratorio",
+    "pensione": "cosplayer",
+    "hobby": "bocce",
+    "descrizione": "il tempo cambia le persone, ma le droghe di più. sono sicuro che un tempo ero una donna, per questo mi piace vestirmi bello e mi piacciono le bocce."
+  },
+  {
+    "nome": "woody",
+    "cognome": "brown",
+    "soprannome": "zero",
+    "ex": "viaggiatore temporale",
+    "pensione": "giocatore di freccette",
+    "hobby": "falegnameria",
+    "descrizione": "sono tornato indietro nel tempo con una missione ma non me la ricordo più, ma ho scoperto di essere molto bravo con il legno e che ho una mira che fa schifo."
+  },
+  {
+    "nome": "suor", "sesso": "f",
+    "cognome": "presa",
+    "soprannome": "headshot",
+    "ex": "cultista",
+    "pensione": "suora",
+    "hobby": "freccette",
+    "descrizione": "si dice che abbia militato in strani monasteri in giro per il mondo, apprendendo capacità -non ortodosse- "
+  },
+  {
+    "nome": "gimmy",
+    "cognome": "scucchia",
+    "soprannome": "il damigiana",
+    "ex": "torturatore",
+    "pensione": "chirurgo",
+    "hobby": "sartoria",
+    "descrizione": "ha lavorato per anni in una clinica privata, testando le sue teorie mediche poco ortodosse su pazienti e tirocinanti. pure nella vita privata ha sempre sentito l'impulso di tagliare e ricucire le cose."
+  },
+  {
+    "nome": "mary", "sesso": "f",
+    "cognome": "strip",
+    "soprannome": "4 dosi",
+    "ex": "creatura mistica",
+    "pensione": "ballerina",
+    "hobby": "mangiafuochismo",
+    "descrizione": "ha lavorato per anni nel circo, come artista. già prima di diventare un'anziana non ricordava le cose per più di mezza giornata per l'ampio uso di stupefacenti che faceva."
+  },
+  {
+    "nome": "giasone",
+    "cognome": "palmieri",
+    "soprannome": "il puzzola",
+    "ex": "marine",
+    "pensione": "mago",
+    "hobby": "aromaterapia",
+    "descrizione": "appesta il circondario coi suoi esperimenti per creare nuove essenze. nessuno crede sia stato davvero un mago e pensano che sia semplicemente un prestigiatore un po’ tocco, non sanno quanto si stanno sbagliando. è molto tocco, non solo un po’. ma le magie le fa per davvero."
+  },
+  {
+    "nome": "calogero",
+    "cognome": "mazza",
+    "soprannome": "o' mazz",
+    "ex": "attaccabrighe",
+    "pensione": "bidello",
+    "hobby": "aromaterapia",
+    "descrizione": "da giovane non era molto sveglio e il massimo che è riuscito a trovare è stato un posto come bidello dove sfogava la sua frustrazione bullizzando gli studenti. si è poi dato all'aromaterapia per trovare una valvola di sfogo alla sua rabbia"
+  },
+  {
+    "nome": "adalberto",
+    "cognome": "brambilla-fumagalli",
+    "soprannome": "pigna",
+    "ex": "spacciatore",
+    "pensione": "mago",
+    "hobby": "anatomia",
+    "descrizione": "per anni si è dedicato allo studio delle arti occulte nel tentativo di sviluppare nuove droghe psicotrope. la sua conoscenza dell'anatomia lo ha aiutato a creare nuovi modi per sballarsi davanti ai cantieri."
+  },
+  {
+    "nome": "agostino",
+    "cognome": "morelli",
+    "soprannome": "poncino",
+    "ex": "ipnotizzatore",
+    "pensione": "assessore",
+    "hobby": "tiro con l'arco",
+    "descrizione": "sin da piccolo ha capito di avere un talento per ipnotizzare e dominare le persone, messo a frutto in una carriera sui palcoscenici internazionali, interrotta quando ha capito che poteva fare più soldi con meno fatica intortando gli altri come politico."
+  },
+  {
+    "nome": "fernando",
+    "cognome": "rotary",
+    "soprannome": "nando",
+    "ex": "attore",
+    "pensione": "falso invalido",
+    "hobby": "serie tv",
+    "descrizione": "dopo un incendio in scena, recita senza fine la sua ultima sceneggiatura: il falso invalido. godendo dei benefici di legge mette a frutto il suo tempo come spettatore e critico severo di spettacoli altrui, in primis le serie tv."
+  },
+  {
+    "nome": "gianluca",
+    "cognome": "rinaldi",
+    "soprannome": "purnass",
+    "ex": "ninja",
+    "pensione": "edicolante",
+    "hobby": "farfalle",
+    "descrizione": "come ninja ha scoperto che il male non paga e allora si è dato alla vendita di materiale pornografico nella sua edicola di quartiere facendo una buona quantità di affari. la sua 'ala nascosta' di giornaletti era rinomata in tutto il paese."
+  },
+  {
+    "nome": "gustavo",
+    "cognome": "la passera",
+    "soprannome": "ganjalf",
+    "ex": "hippie",
+    "pensione": "macellaio",
+    "hobby": "droghe ricreative",
+    "descrizione": "anticamente ero il dio delle feste spensierate della popolazione giamaicana, il mio culto si diffuse in tutto il mondo, ma ora i giovani si fanno di quella merda sintetica e non si sballano più come prima… dio ganjia"
+  },
+  {
+    "nome": "nudo",
+    "cognome": "crudo",
+    "soprannome": "--bestemmia--",
+    "ex": "boia",
+    "pensione": "spogliarellista",
+    "hobby": "furry",
+    "descrizione": "ha sempre caldo e ha grandi ali nere"
+  },
+  {
+    "nome": "jonny",
+    "cognome": "marrazzo",
+    "soprannome": "nike",
+    "ex": "giocatore di football",
+    "pensione": "intrattenitore",
+    "hobby": "scherma",
+    "descrizione": "non ha mai vinto una partita ma si è sempre impegnato al massimo"
+  },
+  {
+    "nome": "lenor", "sesso": "f",
+    "cognome": "kalimnos",
+    "soprannome": "athena",
+    "ex": "mentalista",
+    "pensione": "edicolante",
+    "hobby": "miniature",
+    "descrizione": "amante dei gatti, ha la stanza cat approved. osserva sempre gli altri perchè tanto se ho dubbi gli leggo la mente…."
+  },
+  {
+    "nome": "eugenio",
+    "cognome": "santander",
+    "soprannome": "cavaliere",
+    "ex": "ingegnere",
+    "pensione": "ispettore corrotto",
+    "hobby": "origami",
+    "descrizione": "ho costruito più ponti e ville io che tutta sta torma di palazzinari.orologio roolex portato sul polsino.occhiali da sole graffiati e vissuti."
+  },
+  {
+    "nome": "lorenzo",
+    "cognome": "pozzo",
+    "soprannome": " piattola",
+    "ex": "metalmeccanco",
+    "pensione": "bidello",
+    "hobby": "casalingo brontolone ",
+    "descrizione": "tutto a me tocca fare qua, nessuno lava, gli inservienti fanno i lavori male non è possibile, altro che pensione sono sempre a lavorare"
+  },
+  {
+    "nome": "olindo",
+    "cognome": "cianni",
+    "soprannome": "lindor",
+    "ex": "impiegato del catasto ",
+    "pensione": "pallone d’oro",
+    "hobby": "freeclimber",
+    "descrizione": "ha investito nei progetti di un certo bill gates e ha fatto di tutto per far cadere il mercato dei super, ed ha dovuto lavorare come impiegato del catasto.."
+  },
+  {
+    "nome": "calogero",
+    "cognome": "vinciguerra",
+    "soprannome": "sputazzeddra",
+    "ex": "mafioso",
+    "pensione": "prete",
+    "hobby": "cantieri",
+    "descrizione": "una vita dedicata alla famiglia,poi per redimersi dal male e sangue versato ha dato voto al signore che lo protegge e gli illumina la via"
+  }
+]

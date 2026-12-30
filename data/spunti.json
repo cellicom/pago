@@ -1,0 +1,70 @@
+{
+  "antagonisti": [
+    "Il nuovo direttore sanitario, che sorride troppo",
+    "Il turno di notte al completo",
+    "Un comitato di volontari della parrocchia",
+    "La multinazionale che ha appena comprato l'ospizio",
+    "Un ex residente dato per morto due volte",
+    "Il circolo rivale del terzo piano",
+    "La cuoca e i suoi fornitori misteriosi",
+    "Il sindaco di Green Oaks in piena campagna elettorale",
+    "Una troupe televisiva che filma anche di notte",
+    "I nipoti di qualcuno, che non sono chi dicono di essere",
+    "L'ospizio Blue Pine, dall'altra parte della città",
+    "Il fisioterapista nuovo e i suoi strani esercizi"
+  ],
+  "piani": [
+    "Sostituiscono le medicine del venerdì",
+    "Scavano un tunnel proprio sotto la sala ricreativa",
+    "Offrono gite gratuite da cui si torna cambiati",
+    "Fanno firmare a tutti un modulo scritto piccolissimo",
+    "Trasmettono un messaggio nascosto durante la tombola",
+    "Assumono il personale dell'ospizio uno a uno",
+    "Vogliono demolire Green Oaks per farci un parcheggio",
+    "Rapiscono un residente alla volta durante la pennichella",
+    "Riempiono lo spaccio di prodotti irresistibili e sospetti",
+    "Preparano tutto per la grande festa della domenica"
+  ],
+  "luoghi": [
+    "La sala ricreativa, davanti alla televisione",
+    "Il tavolo della briscola in giardino",
+    "La mensa all'ora del semolino",
+    "Lo spaccio di Green Oaks",
+    "Il campo da bocce",
+    "La sala d'attesa dell'infermeria",
+    "La panchina di fronte al cantiere",
+    "La stanza di uno degli Anziani, di nascosto dopo le 21",
+    "La cappella, durante la messa",
+    "La lavanderia nel seminterrato"
+  ],
+  "ganci": [
+    "Il telegiornale regionale dà una notizia che riguarda proprio Green Oaks.",
+    "Un posto a tavola è vuoto e nessuno del personale ricorda chi ci sedeva.",
+    "Arriva un pacco indirizzato a un residente morto da anni.",
+    "Stanotte le luci si sono spente e al mattino mancavano tutte le dentiere.",
+    "La signora Gusberti si avvicina e bisbiglia di aver visto qualcosa in cantina.",
+    "Un nipote chiama in lacrime e la linea cade.",
+    "In bacheca compare un avviso: da domani vietata la briscola.",
+    "Il brodo di stasera è fosforescente."
+  ],
+  "rivali": [
+    "l'ex coniuge, con gli arretrati da riscuotere",
+    "il vecchio collega che si prese tutto il merito",
+    "l'amore di gioventù passato al nemico",
+    "il campione di briscola mai battuto",
+    "il nipote adorato, ora dall'altra parte",
+    "il gemello di cui nessuno sapeva niente",
+    "il primo capo, stranamente non invecchiato",
+    "il vicino di casa di quella lite del 1974"
+  ],
+  "dimenticanza": [
+    "Vi trovate nella cella frigorifera della mensa, in pigiama e con un mestolo in mano.",
+    "Siete su un pullman di pellegrini diretto chissà dove. Uno di voi guida.",
+    "Vi svegliate al tavolo da briscola: è notte e le carte sono ancora calde.",
+    "Siete in cima al campanile di Green Oaks e qualcuno ha tolto la scala.",
+    "Vi ritrovate vestiti da gala a una festa dove tutti vi chiamano per nome.",
+    "Siete nel seminterrato, con una mappa disegnata sul tovagliolo.",
+    "Vi ritrovate legati alle sedie a rotelle, ma i freni sono tolti.",
+    "Siete allo spaccio, con le tasche piene di cose non pagate."
+  ]
+}

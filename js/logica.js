@@ -1,0 +1,101 @@
+// Regole del C.A.N.T.I.E.R.E. e dati dell'avventura: funzioni pure. `caso` è sostituibile nei test.
+export const SEMI = ['denari', 'coppe', 'bastoni', 'spade'];
+const VALORI = ['Asso', 'Due', 'Tre', 'Quattro', 'Cinque', 'Sei', 'Sette', 'Donna', 'Cavallo', 'Re'];
+
+export const scegli = (lista, caso = Math.random) => lista[Math.floor(caso() * lista.length)];
+
+// Carte numerate da 0 a 39: dieci per seme.
+export const nomeCarta = (id) => `${VALORI[id % 10]} di ${SEMI[Math.floor(id / 10)]}`;
+export const semeCarta = (id) => SEMI[Math.floor(id / 10)];
+
+export function pesca(quante = 1, caso = Math.random) {
+  const mazzo = Array.from({ length: 40 }, (_, i) => i);
+  return Array.from({ length: quante }, () => mazzo.splice(Math.floor(caso() * mazzo.length), 1)[0]);
+}
+
+export const estraiTemi = (tabelle, caso = Math.random) =>
+  pesca(3, caso).map((carta) => ({ carta, tema: scegli(tabelle[carta].temi, caso) }));
+
+// Un Anziano casuale: una carta per ogni Descrittore (pp. 20-27).
+export function descrittoriCasuali(tabelle, caso = Math.random) {
+  const [a, b, c] = [0, 1, 2].map(() => pesca(1, caso)[0]);
+  return { ex: tabelle[a].ex, pensione: tabelle[b].pensione, hobby: tabelle[c].hobby };
+}
+
+const VOCE = { testo: '', carta: -1, verita: '' }; // verita: '' da testare, 'vero', 'falso'
+const PNG = { nome: '', note: '' };
+const ANZIANO = {
+  nome: '', ex: '', pensione: '', hobby: '', pettegolezzo: { ...VOCE },
+  rivale: '', sfida: '', necrologio: false, sagge: false, epilogo: '',
+};
+const VUOTA = {
+  id: '', titolo: '', temi: [], antagonisti: '', piano: '', luogo: '', gancio: '', trama: '',
+  briscola: '', circolo: '', anziani: [], voci: [], png: [], linee: '', veli: '', note: '', epilogo: '',
+};
+const FORME = { temi: { carta: -1, tema: '' }, anziani: ANZIANO, voci: VOCE, png: PNG };
+
+// Dati da disco o da file importato: si tengono solo campi noti e del tipo giusto.
+function conforma(forma, dati) {
+  const pulito = {};
+  for (const [k, base] of Object.entries(forma)) {
+    const v = dati?.[k];
+    if (Array.isArray(base)) pulito[k] = Array.isArray(v) ? v.map((x) => conforma(FORME[k], x)) : [];
+    else if (typeof base === 'object') pulito[k] = conforma(base, v);
+    else pulito[k] = typeof v === typeof base ? v : base;
+  }
+  if ('carta' in pulito && !(Number.isInteger(pulito.carta) && pulito.carta >= 0 && pulito.carta < 40)) pulito.carta = -1;
+  return pulito;
+}
+
+export const nuovoId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
+export const pulisci = (dati) => {
+  const a = conforma(VUOTA, dati);
+  a.id ||= nuovoId();
+  if (!SEMI.includes(a.briscola)) a.briscola = '';
+  return a;
+};
+export const nuovoAnziano = (dati) => conforma(ANZIANO, dati);
+export const nuovaVoce = (testo = '') => ({ ...VOCE, testo });
+
+// Scheda esportata da C.A.G.O.: null se il file non ha l'aspetto di una scheda.
+export function daScheda(s) {
+  const testo = (k) => (typeof s?.[k] === 'string' ? s[k].trim() : '');
+  const nome = [testo('nome'), testo('soprannome') && `"${testo('soprannome')}"`, testo('cognome')].filter(Boolean).join(' ');
+  if (!nome && !testo('ex') && !testo('pensione') && !testo('hobby')) return null;
+  return nuovoAnziano({
+    nome, ex: testo('ex'), pensione: testo('pensione'), hobby: testo('hobby'),
+    necrologio: s.necrologio === true, sagge: s.sagge === true,
+  });
+}
+
+export const tuttiIPettegolezzi = (a) =>
+  [...a.anziani.map((x) => x.pettegolezzo), ...a.voci].filter((v) => v.testo.trim());
+
+// p. 17: una carta di nascosto per ogni Pettegolezzo, di Briscola è vero. Quelli già testati restano.
+export function testa(avventura, caso = Math.random) {
+  for (const voce of tuttiIPettegolezzi(avventura)) {
+    if (voce.verita) continue;
+    [voce.carta] = pesca(1, caso);
+    voce.verita = semeCarta(voce.carta) === avventura.briscola ? 'vero' : 'falso';
+  }
+}
+
+export function genera({ tabelle, spunti, pettegolezzi, personaggi }, caso = Math.random) {
+  const temi = estraiTemi(tabelle, caso);
+  const maiuscola = (t) => t.replace(/(^|\s)\p{L}/gu, (l) => l.toUpperCase());
+  const voci = Object.values(pettegolezzi).flat();
+  const [p, q] = [scegli(personaggi, caso), scegli(personaggi, caso)];
+  return pulisci({
+    titolo: `${temi[0].tema} a Green Oaks`,
+    temi,
+    antagonisti: scegli(spunti.antagonisti, caso),
+    piano: scegli(spunti.piani, caso),
+    luogo: scegli(spunti.luoghi, caso),
+    gancio: scegli(spunti.ganci, caso),
+    voci: [nuovaVoce(scegli(voci, caso)), nuovaVoce(scegli(voci, caso))],
+    png: [p, q].map((x) => ({
+      nome: maiuscola(`${x.nome} ${x.cognome}`),
+      note: `Ex ${x.ex}, ${x.pensione} in pensione, hobby: ${x.hobby}.`,
+    })),
+  });
+}

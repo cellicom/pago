@@ -1,0 +1,5 @@
+#!/bin/sh
+# Aggiorna la versione mostrata in "About" a ogni commit.
+set -e
+printf "export const VERSIONE = '%s';\n" "$(date +%Y%m%d%H%M)" > js/versione.js
+git add js/versione.js

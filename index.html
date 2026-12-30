@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>P.A.G.O.</title>
+  <meta name="theme-color" content="#006d92">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="P.A.G.O.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="img/icone/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="img/icone/icona.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icone/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <svg hidden xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-scheda" viewBox="0 0 24 24"><path d="M5 4a2 2 0 0 1 2-2h12v17H7a2 2 0 0 0-2 2zM9 7h6M9 11h6"/></symbol>
+    <symbol id="i-prova" viewBox="0 0 24 24"><rect x="7" y="3" width="12" height="17" rx="2"/><path d="M4 6v13a2 2 0 0 0 2 2h9M13 8l2.500 3.500L13 15l-2.500-3.500z"/></symbol>
+    <symbol id="i-genera" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.01M16 16h.01M12 12h.01M16 8h.01M8 16h.01" stroke-width="3"/></symbol>
+    <symbol id="i-regole" viewBox="0 0 24 24"><path d="M5 4a2 2 0 0 1 2-2h12v17H7a2 2 0 0 0-2 2zM5 21a2 2 0 0 0 2 1h12v-3M9 7h6"/></symbol>
+    <symbol id="i-tema" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.700V16h8v-1.300A7 7 0 0 0 12 2"/></symbol>
+    <symbol id="i-evento" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-voce" viewBox="0 0 24 24"><path d="M4 4h16v13H9l-5 4zM9 10.500h.01M12 10.500h.01M15 10.500h.01"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.500v.01"/></symbol>
+    <symbol id="i-esporta" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-importa" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-nuova" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M12 11v6M9 14h6"/></symbol>
+    <symbol id="i-piu" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
+    <symbol id="i-cestino" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3"/></symbol>
+    <symbol id="i-mescola" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
+    <symbol id="i-ingranaggio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.2 9.9L21.9 10.4L21.9 13.6L19.2 14.1L18.6 15.6L20.1 17.9L17.9 20.1L15.6 18.6L14.1 19.2L13.6 21.9L10.4 21.9L9.9 19.2L8.4 18.6L6.1 20.1L3.9 17.9L5.4 15.6L4.8 14.1L2.1 13.6L2.1 10.4L4.8 9.9L5.4 8.4L3.9 6.1L6.1 3.9L8.4 5.4L9.9 4.8L10.4 2.1L13.6 2.1L14.1 4.8L15.6 5.4L17.9 3.9L20.1 6.1L18.6 8.4z"/></symbol>
+    <symbol id="i-descrittori" viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9zM8 8h.01"/></symbol>
+    <symbol id="i-chiudi" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  </svg>
+
+  <header>
+    <a href="#avventure" class="marchio">
+      <img src="img/icone/icona-192.png" alt="" width="44" height="44">
+      <div><h1>P.A.G.O.</h1><span id="sezione">Progetta Avventure per Green Oaks</span></div>
+    </a>
+    <a id="aiuto-regole" class="aiuto-regole" href="#regole" aria-label="Regole" title="Regole">?</a>
+  </header>
+
+  <main>
+    <section id="avventure" hidden><h2 class="solo-lettore">Avventure</h2><div class="corpo"></div></section>
+    <section id="prepara" hidden><h2 class="solo-lettore">Prepara</h2><div class="corpo"></div></section>
+    <section id="tavolo" hidden><h2 class="solo-lettore">Tavolo</h2><div class="corpo"></div></section>
+
+    <section id="impostazioni" hidden>
+      <h2 class="solo-lettore">Impostazioni</h2>
+      <div class="card">
+        <label class="interruttore">Mantieni lo schermo acceso<input type="checkbox" role="switch" id="schermo"></label>
+        <p id="avviso-schermo" class="nota" role="status"></p>
+      </div>
+      <fieldset class="card">
+        <legend>Tipo di carte</legend>
+        <div class="tipi">
+          <label><input type="radio" name="tema" value="custom" checked><span><img src="img/temi/custom/carte/carta-20.jpg" alt="" width="210" height="330">Custom</span></label>
+          <label><input type="radio" name="tema" value="vintage"><span><img src="img/temi/vintage/carte/carta-20.jpg" alt="" width="210" height="330">Vintage</span></label>
+          <label><input type="radio" name="tema" value="dal-negro"><span><img src="img/temi/dal-negro/carte/carta-20.jpg" alt="" width="210" height="330">Dal Negro</span></label>
+        </div>
+      </fieldset>
+      <button type="button" id="scarica" class="largo"><svg class="icona" aria-hidden="true"><use href="#i-importa"/></svg><span>Download immagini<small>(per usare l'app offline)</small></span></button>
+      <p id="stato-download" class="nota" role="status"></p>
+      <div class="card lista">
+        <a class="riga" href="#regole"><svg class="icona" aria-hidden="true"><use href="#i-regole"/></svg><span>Regole</span><span class="freccia" aria-hidden="true">›</span></a>
+        <button type="button" class="riga" id="apri-about" aria-haspopup="dialog"><svg class="icona" aria-hidden="true"><use href="#i-info"/></svg><span>About</span></button>
+        <button type="button" class="riga" id="apri-licenze" aria-haspopup="dialog"><svg class="icona" aria-hidden="true"><use href="#i-descrittori"/></svg><span>Licenze</span></button>
+      </div>
+      <button type="button" id="installa" class="largo"><svg class="icona" aria-hidden="true"><use href="#i-importa"/></svg>Installa l'app</button>
+      <p id="aiuto-installa" class="nota" role="status" hidden></p>
+      <button type="button" id="cancella-tutto" class="largo pericolo-pieno"><svg class="icona" aria-hidden="true"><use href="#i-cestino"/></svg><span>Cancella tutti i dati<small>(compresi i download)</small></span></button>
+    </section>
+
+    <section id="regole" hidden>
+      <h2 class="solo-lettore">Regole del Narratore</h2>
+      <a class="indietro" id="ritorno" href="#avventure">‹ Avventure</a>
+      <details open>
+        <summary>Narrare le Prove</summary>
+        <p>Il Fastidio misura la gravità del Fallimento, la Spocchia quella del Successo.</p>
+        <p>Quando un Anziano subisce qualcosa di brutto, assegna il Fastidio che ti pare giusto (di solito 1 o 2). Lo stesso vale per la Spocchia.</p>
+        <p>Estrai solo se le conseguenze sono incerte e interessanti.</p>
+        <p>Il Narratore non estrae mai per gli avversari: sono gli Anziani a estrarre per reagire.</p>
+      </details>
+      <details>
+        <summary>Esiti delle carte</summary>
+        <table>
+          <tr><th>Carta</th><th>Briscola: successo</th><th>Non briscola: fallimento</th></tr>
+          <tr><th>Numerata</th><td>Spocchia 2</td><td>Fastidio 1. Se si lamenta, riestrae.</td></tr>
+          <tr><th>Figura</th><td>Spocchia 2 (3 se si bulla)</td><td>Fastidio 2. Se si lamenta, diventa successo.</td></tr>
+          <tr><th>Tre</th><td>Spocchia 4</td><td>Fastidio 3, Sproloquio</td></tr>
+          <tr><th>Asso</th><td>Pettegolezzo, Parole Sagge, cambia la Briscola con uno scarto</td><td>In ogni caso. Fastidio 4, Necrologio.</td></tr>
+        </table>
+        <p>Senza un Descrittore adatto: Fastidio 2 prima di estrarre.</p>
+        <p>La tabella del manuale (p. 13) mette le Parole Sagge sul tre, il testo (p. 11) sull’asso: qui vale l’asso, come in C.A.G.O.</p>
+      </details>
+      <details>
+        <summary>Turni e combattimento</summary>
+        <p>Gli Anziani iniziano sempre per primi, poi agiscono i nemici. Decidi tu cosa fanno e a chi: i bersagli estraggono per evitarlo.</p>
+        <p>Per un solo zombie che sbarra la strada basta una Prova.</p>
+      </details>
+      <details>
+        <summary>Vantaggio e Svantaggio</summary>
+        <p>Vantaggio: si estraggono due carte e si tiene la migliore. Svantaggio: si tiene la peggiore.</p>
+      </details>
+      <details>
+        <summary>Aiuto e Anziano contro Anziano</summary>
+        <p>Chi aiuta prende Fastidio 1 e uno di loro aggiunge un seme di Briscola. Fastidio e Spocchia della carta vanno a tutti i partecipanti.</p>
+        <p>Scontro: vince chi estrae Briscola; con due Briscole vince la più alta. Fallimento Critico per tutti con due figure dello stesso seme di Briscola, due numerate o due figure non di Briscola.</p>
+      </details>
+      <details>
+        <summary>Pennichella, Scenata, Sproloquio</summary>
+        <p>La Scenata dà un successo automatico o trasforma un fallimento.</p>
+        <p>Pennichella alla terza Scenata, o con Fastidio pieno e Scenata già segnata. Al risveglio si estrae: senza Briscola l’Anziano ha dimenticato quasi tutto.</p>
+        <p>Sproloquio: per tutta la scena l’Anziano riporta ogni discorso sul tema estratto.</p>
+      </details>
+      <details>
+        <summary>Dimenticanza</summary>
+        <p>Il tuo potere più grande: quando il gruppo è bloccato o ha combinato troppi guai, raccontali di colpo in un’altra situazione, senza i dettagli che non ricordano. Non abusarne.</p>
+      </details>
+    </section>
+  </main>
+
+  <div id="avviso" role="alert" hidden></div>
+
+  <dialog id="about" aria-labelledby="titolo-about">
+    <h2 id="titolo-about">About</h2>
+    <img src="img/icone/icona-192.png" alt="" width="72" height="72">
+    <p class="nome-app">P.A.G.O.</p>
+    <p>Progetta Avventure per Green Oaks</p>
+    <p class="nota">v. <span id="versione"></span></p>
+    <p>Lo strumento del Narratore: genera avventure, prepara la Sessione con il C.A.N.T.I.E.R.E. e gestiscila al tavolo. Funziona anche offline (per le immagini fai il download dalle Impostazioni) e i dati restano sul tuo dispositivo.</p>
+    <p><b>Green Oaks</b> è un gioco di ruolo di Roberto de Luca, pubblicato da Fumble srls (2021): <a href="https://fumblegdr.it" target="_blank" rel="noopener">fumblegdr.it</a></p>
+    <p>created with <span class="cuore" role="img" aria-label="love">&#9829;</span> by <a href="https://linktr.ee/cellicom" target="_blank" rel="noopener">cellicom</a></p>
+    <form method="dialog"><button><svg class="icona" aria-hidden="true"><use href="#i-chiudi"/></svg>Chiudi</button></form>
+  </dialog>
+
+  <dialog id="licenze" aria-labelledby="titolo-licenze">
+    <h2 id="titolo-licenze">Licenze</h2>
+    <h3>Carte siciliane</h3>
+    <p><b>Dal Negro:</b> riproducono il mazzo siciliano di Dal Negro (Treviso), che ne detiene i diritti. L'app non è affiliata a Dal Negro.</p>
+    <p><b>Custom</b> e <b>Vintage:</b> immagini generate con Gemini.</p>
+    <h3>Gioco</h3>
+    <p>I contenuti di Green Oaks, di Roberto de Luca, pubblicato da <a href="https://fumblegdr.it" rel="noopener">Fumble srls</a>, sono distribuiti con licenza <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/it/" rel="license noopener">CC BY-NC-SA 3.0 IT</a>.</p>
+    <p>In questa app i contenuti sono adattati e ampliati. Testi originali e aggiunte si possono condividere e modificare citando gli autori, non a scopo commerciale e con la stessa licenza.</p>
+    <p>La licenza non copre le immagini delle carte.</p>
+    <p>L'icona di P.A.G.O. è originale.</p>
+    <h3>Codice</h3>
+    <p>Il codice dell'app, di cellicom, ha licenza <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" rel="license noopener">PolyForm Noncommercial 1.0.0</a>: si può usare e modificare, non a scopo commerciale.</p>
+    <form method="dialog"><button><svg class="icona" aria-hidden="true"><use href="#i-chiudi"/></svg>Chiudi</button></form>
+  </dialog>
+
+  <dialog id="conferma" role="alertdialog" aria-labelledby="testo-conferma">
+    <p id="testo-conferma"></p>
+    <form method="dialog" class="scelte">
+      <button value="si" class="si">Sì</button>
+      <button value="no" class="no" autofocus>No</button>
+    </form>
+  </dialog>
+
+  <nav aria-label="Sezioni">
+    <a href="#avventure"><svg class="icona" aria-hidden="true"><use href="#i-scheda"/></svg>Avventure</a>
+    <a href="#prepara"><svg class="icona" aria-hidden="true"><use href="#i-tema"/></svg>Prepara</a>
+    <a href="#tavolo"><svg class="icona" aria-hidden="true"><use href="#i-prova"/></svg>Tavolo</a>
+    <a href="#impostazioni"><svg class="icona" aria-hidden="true"><use href="#i-ingranaggio"/></svg>Impostazioni</a>
+  </nav>
+</body>
+</html>
